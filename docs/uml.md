@@ -20,6 +20,13 @@ classDiagram
         +str answer
         +members_list() list
     }
+    class TeamNode {
+        <<immutable>>
+        +str name
+        +tuple members
+        +tuple children
+    }
+    TeamNode o-- TeamNode : sub-teams
     class LLMClient {
         <<interface, planned>>
         +ask(prompt) str
