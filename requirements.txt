@@ -8,4 +8,4 @@ climage==0.2.0
 
 pytest<9.2
 google-generativeai
-antlr4-python3-runtime
+antlr4-python3-runtime==4.13.2
