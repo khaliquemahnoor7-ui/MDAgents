@@ -125,10 +125,11 @@ class AgentTeam:
         self._members.remove(role)
         assert self._check_rep()
 
-    def route(self, case: MedicalCase) -> DecisionRecord:
+    def route(self, case: MedicalCase, level=None) -> DecisionRecord:
         """Decide how hard a case is and answer it.
 
-        Requires: case is a MedicalCase.
+        Requires: case is a MedicalCase; level is None or a difficulty level.
+            If level is None, the model is asked to classify the case.
         Ensures: the team is unchanged and the record has case.case_id.
             "basic": one agent answers (the first specialist, or the
             moderator if there is none).
@@ -136,7 +137,7 @@ class AgentTeam:
             decides, and the record lists all members.
         Raises:
             TypeError: if case is not a MedicalCase.
-            ValueError: if the model's final answer is blank.
+            ValueError: if level is unknown or the final answer is blank.
         """
         assert self._check_rep()
         if not isinstance(case, MedicalCase):
@@ -144,8 +145,12 @@ class AgentTeam:
 
         options = " ".join(f"({k}) {v}" for k, v in case.options)
         query = f"{case.question} Options: {options}"
-        difficulty = parse_difficulty(self._llm.ask(
-            "Reply with basic, intermediate or advanced.\n" + query))
+        if level is None:
+            level = parse_difficulty(self._llm.ask(
+                "Reply with basic, intermediate or advanced.\n" + query))
+        elif level not in VALID_DIFFICULTIES:
+            raise ValueError(f"unknown level: {level!r}")
+        difficulty = level
 
         specialists = [r for r in self._members if r != MODERATOR]
         if difficulty == "basic":
