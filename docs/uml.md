@@ -36,10 +36,14 @@ classDiagram
         +ask(prompt) str
     }
     class AgentTeam {
-        <<ADT, planned>>
+        <<ADT>>
+        -LLMClient llm
         -list members
+        +members() list
+        +add_member(role)
+        +remove_member(role)
         +route(case) DecisionRecord
-        -_check_rep()
+        -_check_rep() bool
     }
     class PolicyRule {
         <<AST node, planned>>
