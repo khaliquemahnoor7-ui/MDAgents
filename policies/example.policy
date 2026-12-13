@@ -1,4 +1,0 @@
-# example policy
-WHEN difficulty == basic THEN use solo_agent;
-WHEN difficulty == intermediate THEN recruit 5 experts;
-WHEN difficulty == advanced OR (has_image AND options >= 5) THEN recruit 3 teams of 3;
