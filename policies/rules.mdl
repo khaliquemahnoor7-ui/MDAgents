@@ -1,0 +1,56 @@
+# MDL rules that describe what MDAgents already does (main.py and utils.py).
+# Rules run top to bottom. A later rule can read what an earlier rule set.
+
+# --- 1-3: --difficulty given on the command line ---
+rule fixed_basic:
+  when difficulty == "basic"
+  then set_level "basic";
+
+rule fixed_intermediate:
+  when difficulty == "intermediate"
+  then set_level "intermediate";
+
+rule fixed_advanced:
+  when difficulty == "advanced"
+  then set_level "advanced";
+
+# --- 4-6: adaptive, an LLM classifies the question ---
+rule adaptive_basic:
+  when difficulty == "adaptive" and llm_label == "basic"
+  then set_level "basic";
+
+rule adaptive_intermediate:
+  when difficulty == "adaptive" and llm_label == "intermediate"
+  then set_level "intermediate";
+
+rule adaptive_advanced:
+  when difficulty == "adaptive" and llm_label == "advanced"
+  then set_level "advanced";
+
+# --- 7-9: how each level is run ---
+rule basic_setup:
+  when level == "basic"
+  then set agents 1, set shots 5, set temperature 0.0, decide "single_answer";
+
+rule intermediate_setup:
+  when level == "intermediate"
+  then set agents 5, set shots 5, set rounds 5, set turns 5, set temperature 0.0,
+       decide "majority_vote";
+
+rule advanced_setup:
+  when level == "advanced"
+  then set teams 3, set team_size 3, set shots 0, set temperature 0.0,
+       decide "team_reports";
+
+# --- 10-12: other behaviour in the code ---
+rule stop_when_silent:
+  when level == "intermediate" and everyone_silent
+  then stop_discussion;
+
+rule save_medqa_results:
+  when dataset == "medqa"
+  then save_results;
+
+rule unsupported_model:
+  when model not in ["gpt-3.5", "gpt-4", "gpt-4o", "gpt-4o-mini", "gemini-pro"]
+  then reject "Unsupported model";
