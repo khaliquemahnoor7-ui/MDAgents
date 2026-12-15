@@ -24,7 +24,7 @@ Last updated: 14 Dec 2026
 
 **Phase 1**
 - [x] UML diagram (including `TeamNode`)
-- [x] Contracts (Python docstrings in place of Javadoc)
+- [x] Contracts (Python docstrings, approved by the instructor in place of Javadoc)
 - [x] Immutability and defensive copying
 - [x] Blackbox and whitebox tests
 - [x] Recursive routing with termination argument
@@ -57,5 +57,3 @@ Last updated: 14 Dec 2026
 - Nested teams using `TeamNode` are not built yet.
 - There is no real `LLMClient` yet, only the fake and a stub in the demo.
 - The inbox queue is unbounded, so there is no back-pressure.
-- Confirm with the instructor that Python docstrings are accepted in place of Javadoc.
-- Confirm with the instructor that the Assignment 2 language can be reused in the CEP.
