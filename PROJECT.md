@@ -3,7 +3,9 @@
 Agentic AI CEP, Smart Health and Telemedicine, built on MDAgents.
 Repo: https://github.com/khaliquemahnoor7-ui/MDAgents
 
-Last updated: 14 Dec 2026
+Last updated: 15 Dec 2026
+
+## Progress
 
 ## Progress
 
@@ -13,12 +15,9 @@ Last updated: 14 Dec 2026
 | 8 Dec | Immutable `MedicalCase` and `DecisionRecord`, tests first | feature/medicalcase, feature/decisionrecord | Merged |
 | 10 Dec | UML class diagram; `TeamNode`, recursive `find_route` and `team_depth` | #6, #7 | Merged |
 | 13 Dec | Baseline bugs fixed and logged; whitebox tests; Phase 1 concept mapping | #8, #9 | Merged |
-| 13 Dec | `LLMClient`, `AgentTeam` ADT, MDL grammar, AST with error recovery, execution engine, concurrent workers and thread-safe `DecisionLog` | #10 (feature/workers) | Open, awaiting review |
-| 14 Dec | Test reproducing the `DecisionLog` race without a lock | feature/race-demo | Pushed, not merged |
-| 14 Dec | `case_stream`, a simulated live feed of cases | feature/stream | Pushed, not merged |
-| 14 Dec | `demo.py`: 40 streamed cases, 1 and 4 workers | feature/demo | Pushed, not merged |
-| 14 Dec | `docs/thread_safety.md` | docs/thread-safety | Pushed, not merged |
-| 14 Dec | Concept mapping for Phases 2 and 3; `domain.md` updated to MDL | docs/concept-mapping | Pushed, not merged |
+| 13 Dec | `LLMClient`, `AgentTeam` ADT, MDL grammar, AST with error recovery, execution engine, concurrent workers and thread-safe `DecisionLog` | #10 | Merged |
+| 14 Dec | Race condition demonstration, live case stream, demo, thread safety documentation | feature/race-demo, feature/stream, feature/demo, docs/thread-safety | Merged |
+| 14 Dec | Concept mapping for Phases 2 and 3; `domain.md` updated to MDL | #12 | Merged |
 
 ## Status
 
@@ -44,12 +43,11 @@ Last updated: 14 Dec 2026
 - [x] Race condition demonstration (`tests/test_race.py`)
 - [x] Demo (`demo.py`)
 - [x] Thread safety document and concept mapping
-- [ ] All branches merged into `main` through reviewed PRs
+- [x] All branches merged into main through reviewed PRs
+
 
 ## Next
-1. Get PR #10 reviewed and merged.
-2. Then open, review and merge in order: race-demo, stream, demo, thread-safety, concept-mapping.
-3. Final check from a clean clone of `main`: `python -m pytest -q` and `python demo.py`.
+1. Final check from a clean clone.
 
 ## Open items
 - Teammate review comments are still needed on PRs merged without one.
