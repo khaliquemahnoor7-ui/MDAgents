@@ -3,25 +3,19 @@
 Agentic AI CEP, Smart Health and Telemedicine, built on MDAgents.
 Repo: https://github.com/khaliquemahnoor7-ui/MDAgents
 
-Last updated: 13 Dec 2026
+Last updated: 15 Dec 2026
 
 ## Progress
 
 | Date | Work | PR / branch | State |
 |---|---|---|---|
-| 7 Dec | Project skeleton: src, tests, grammar, docs | #1 | Merged |
-| 7 Dec | File encoding fix, pytest and antlr added to requirements | #2 | Merged |
-| 7 Dec | Domain description | #3 | Merged |
-| 8 Dec | Immutable `MedicalCase` and `DecisionRecord`, tests written first | feature/medicalcase, feature/decisionrecord | Merged |
-| 10 Dec | UML class diagram | #6 | Merged |
-| 10 Dec | `TeamNode`, recursive `find_route` and `team_depth` | #7 | Merged |
-| 13 Dec | Three baseline bugs fixed and logged | #8 | Merged |
-| 13 Dec | Whitebox tests, Phase 1 concept mapping, requirements update | #9 | Merged |
-| 13 Dec | `TeamNode` added to UML | bugfix/phase1-leftovers | Pushed, not merged |
-| 13 Dec | `LLMClient` and `FakeLLMClient`, pytest pin corrected | feature/llm-client | Pushed, not merged |
-| 13 Dec | `AgentTeam` ADT with AF, RI, `checkRep()` and rep exposure tests | feature/agent-team | Pushed, not merged |
-| 13 Dec | MDL grammar, 12 rules and generated ANTLR parser (reuses SE314 Assignment 2 design) | feature/policy-grammar | Pushed, not merged |
-| 13 Dec | AST builder with syntax error recovery | feature/ast | In progress |
+| 7 Dec | Project skeleton, encoding fix, domain description | #1 to #3 | Merged |
+| 8 Dec | Immutable `MedicalCase` and `DecisionRecord`, tests first | feature/medicalcase, feature/decisionrecord | Merged |
+| 10 Dec | UML class diagram; `TeamNode`, recursive `find_route` and `team_depth` | #6, #7 | Merged |
+| 13 Dec | Baseline bugs fixed and logged; whitebox tests; Phase 1 concept mapping | #8, #9 | Merged |
+| 13 Dec | `LLMClient`, `AgentTeam` ADT, MDL grammar, AST with error recovery, execution engine, concurrent workers and thread-safe `DecisionLog` | #10 | Merged |
+| 14 Dec | Race condition demonstration, live case stream, demo, thread safety documentation | feature/race-demo, feature/stream, feature/demo, docs/thread-safety | Merged |
+| 14 Dec | Concept mapping for Phases 2 and 3; `domain.md` updated to MDL | #12 | Merged |
 
 ## Status
 
@@ -40,15 +34,18 @@ Last updated: 13 Dec 2026
 - [ ] AST and syntax error recovery (in progress)
 
 **Phase 3**
-- [ ] Worker threads
-- [ ] Thread-safe `DecisionLog`
-- [ ] DSL execution engine
-- [ ] Final documentation and demo
+- [x] Worker threads (`CaseWorker`, `run_cases`)
+- [x] Thread-safe `DecisionLog`
+- [x] DSL execution engine
+- [x] Live data stream (`case_stream`)
+- [x] Race condition demonstration (`tests/test_race.py`)
+- [x] Demo (`demo.py`)
+- [x] Thread safety document and concept mapping
+- [x] All branches merged into main through reviewed PRs
+
 
 ## Next
-1. Commit and push `feature/ast`.
-2. Get reviews and merge in order: phase1-leftovers, llm-client, agent-team, policy-grammar, ast.
-3. Phase 3: DSL execution engine, thread-safe `DecisionLog`, worker threads.
+1. Final check from a clean clone.
 
 ## Open items
 - Get teammate review comments on PRs merged without one.
