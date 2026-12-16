@@ -7,8 +7,6 @@ Last updated: 15 Dec 2026
 
 ## Progress
 
-## Progress
-
 | Date | Work | PR / branch | State |
 |---|---|---|---|
 | 7 Dec | Project skeleton, encoding fix, domain description | #1 to #3 | Merged |
@@ -22,18 +20,18 @@ Last updated: 15 Dec 2026
 ## Status
 
 **Phase 1**
-- [x] UML diagram (including `TeamNode`)
-- [x] Contracts (Python docstrings, approved by the instructor in place of Javadoc)
+- [x] UML diagram (`TeamNode` update awaiting merge)
+- [x] Contracts (Python docstrings in place of Javadoc)
 - [x] Immutability and defensive copying
 - [x] Blackbox and whitebox tests
 - [x] Recursive routing with termination argument
 - [x] Bug fix log (`docs/bug_log.md`)
 
 **Phase 2**
-- [x] `LLMClient` and `FakeLLMClient`
-- [x] `AgentTeam` ADT
-- [x] MDL grammar, `grammar/MDL.g4`
-- [x] AST and syntax error recovery
+- [x] `LLMClient` and `FakeLLMClient` (awaiting merge)
+- [x] `AgentTeam` ADT (awaiting merge)
+- [x] MDL grammar, `grammar/MDL.g4` (awaiting merge)
+- [ ] AST and syntax error recovery (in progress)
 
 **Phase 3**
 - [x] Worker threads (`CaseWorker`, `run_cases`)
@@ -50,8 +48,10 @@ Last updated: 15 Dec 2026
 1. Final check from a clean clone.
 
 ## Open items
-- Teammate review comments are still needed on PRs merged without one.
-- The workers use only `level`, `agents`, `teams` and `team_size` from the `Plan`; `rounds`, `turns`, `temperature`, `decide`, `shots` and `stop_discussion` are not used yet.
-- Nested teams using `TeamNode` are not built yet.
-- There is no real `LLMClient` yet, only the fake and a stub in the demo.
-- The inbox queue is unbounded, so there is no back-pressure.
+- Get teammate review comments on PRs merged without one.
+- Add `LLMClient`, `AgentTeam`, the grammar and the AST to `docs/concept_mapping.md`.
+- Update the policy rule examples in `docs/domain.md` to MDL syntax.
+- `AgentTeam` treats `advanced` like `intermediate`; nested teams using `TeamNode` are not built yet.
+- There is no real `LLMClient` yet, only the fake; the demo will need one.
+- Confirm with the instructor that Python docstrings are accepted in place of Javadoc.
+- Confirm with the instructor that the Assignment 2 language can be reused in the CEP.
