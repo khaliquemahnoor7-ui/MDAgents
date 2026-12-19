@@ -14,7 +14,7 @@ import urllib.request
 from mdcep.llm import LLMClient
 
 DEFAULT_BASE_URL = "https://api.groq.com/openai/v1"
-DEFAULT_MODEL = "llama-3.3-70b-versatile"
+DEFAULT_MODEL = "openai/gpt-oss-20b"
 RETRY_STATUSES = (429, 500, 502, 503, 504)
 
 
@@ -96,6 +96,7 @@ class OpenAICompatibleClient(LLMClient):
             self._wait_for_slot()
             request = urllib.request.Request(self._url, data=body, headers={
                 "Content-Type": "application/json",
+                "User-Agent": "mdcep-client/1.0",
                 "Authorization": f"Bearer {self._api_key}"})
             try:
                 with urllib.request.urlopen(request,
@@ -103,7 +104,9 @@ class OpenAICompatibleClient(LLMClient):
                     return self._text(json.load(reply))
             except urllib.error.HTTPError as problem:
                 if problem.code not in RETRY_STATUSES:
-                    raise RuntimeError(f"model returned HTTP {problem.code}")
+                    detail = problem.read(300).decode("utf-8", "replace")
+                    raise RuntimeError(
+                        f"model returned HTTP {problem.code}: {detail}")
             except (urllib.error.URLError, TimeoutError):
                 pass                                 # network trouble: retry
             if attempt < self._retries:
