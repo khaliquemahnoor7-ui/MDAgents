@@ -19,7 +19,7 @@
 | ADT with AF and RI | AgentTeam (agent_team.py), DecisionLog (workers.py) | Each class documents an abstraction function and a representation invariant, and keeps its data private. |
 | checkRep | AgentTeam, DecisionLog._check_rep | The invariant is asserted at the start and end of every public method. |
 | Rep exposure prevention | tests/test_agent_team.py, tests/test_workers.py | Getters return copies. Tests show that changing a returned value does not change the object. |
-| Interface to hide the model | llm.py (LLMClient, FakeLLMClient) | Callers depend on one method, ask(), so tests need no API calls. |
+| Interface to hide the model | llm.py (LLMClient, FakeLLMClient), openai_client.py | Callers depend on one method, ask(). Tests use the fake, and the demo can use a real model, with no change to the workers. |
 | ANTLR grammar | grammar/MDL.g4, src/mdcep/gen | The grammar defines the policy language. The parser is generated from it. |
 | AST and syntax error handling | dsl.py, tests/test_dsl.py, tests/test_grammar.py | parse_program builds typed nodes (Rule, And, Or, Not, Compare, and so on). Syntax errors are reported without crashing the program. |
 

@@ -28,6 +28,7 @@ logs the resulting `DecisionRecord`.
 | `rules` | all workers | no | each worker stores `tuple(rules)`; rules are immutable AST nodes |
 | `AgentTeam` | none | yes | one is created per case inside `_handle`, never shared |
 | `CaseWorker.failures` | one worker, then `run_cases` | yes | written only by its own thread; read only after `join()` |
+| `OpenAICompatibleClient._next_slot` | all workers (when the real client is used) | yes | every access holds `_lock` |
 
 Everything else is local to a thread's stack.
 
@@ -69,8 +70,15 @@ atomic, but a thread can be switched out between the check and the append.
 ## 6. Assumptions and limitations
 
 - The `LLMClient` given to workers must be thread-safe (stated in the
-  `CaseWorker` contract). `FakeLLMClient` is, because it uses a lock. The demo
-  uses a stateless stub.
+  `CaseWorker` contract). `FakeLLMClient` is, because it uses a lock. The
+  throughput demo uses a stateless stub. The real client in
+  `openai_client.py` is shared by all workers. It is safe because every field
+  except one is set in the constructor and never changed, and each call builds
+  its own request. The one field that changes, `_next_slot`, is read and
+  updated only while holding `_lock`. The lock is released before the
+  sleep and the network call, so a slow call does not block other threads.
+  Real API calls can fail or be rate limited; the client retries, and if the
+  call still fails the worker records that case in `failures` and carries on.
 - Decisions enter the log in the order they finish, which varies between
   runs. Tests therefore compare sorted ids and counts, not positions.
 - The inbox queue is unbounded, so there is no back-pressure if the stream is
