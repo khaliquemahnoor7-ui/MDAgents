@@ -1,163 +1,90 @@
-# [NeurIPS 2024 Oral] MDAgents: An Adaptive Collaboration of LLMs for Medical Decision-Making
+# MDCEP: Agentic AI for Medical Decision-Making
 
-<p align="center">
-   📖 <a href="https://arxiv.org/abs/2404.15155" target="_blank">Paper</a>&nbsp;&nbsp;&nbsp;&nbsp;🤖 <a href="https://mdagents2024.github.io/" target="_blank">Project Page</a>
-</p>
+Software Construction semester project (CEP), NUST SEECS.
+Fatima Zunaira and Mahnoor Khalique.
 
+MDCEP routes a medical question to a team of simulated doctors whose size
+depends on how hard the question is. It extends the open-source
+[MDAgents](https://arxiv.org/abs/2404.15155) project (MIT Media Lab,
+NeurIPS 2024). Our domain is Smart Health and Telemedicine. The model's
+answers are not medical advice.
 
+## What we added to the original
 
-Foundation models are becoming invaluable tools in medicine. Despite their promise, the strategic deployment of Large Language Models (LLMs) for effective utility in complex medical tasks remains an open question. We introduce a novel framework, <ins><b>M</b></ins>edical <ins><b>D</b></ins>ecision-making <ins><b>Agents</b></ins> (**MDAgents**) which aims to address this gap by automatically assigning a collaboration structure for a team of LLMs. The assigned solo or group collaboration structure is tailored to the medical task at hand, a simple emulation of how real-world medical decision-making processes adapt to tasks of different complexities. We evaluate our framework and baseline methods with state-of-the-art LLMs across a suite of medical benchmarks containing real-world medical knowledge and challenging clinical diagnosis. MDAgents achieved the best performance in **seven out of ten** benchmarks on the tasks that require an understanding of medical knowledge and multi-modal reasoning, showing a significant improvement of up to **11.8\%** compared to previous multi-agent setting (p < 0.05). Ablation studies reveal that our MDAgents effectively determines medical complexity to optimize for *efficiency* and *accuracy* across diverse medical tasks. We also explore the dynamics of group consensus, offering insights into how collaborative agents could behave in complex clinical team dynamics.
+- An immutable domain model and a recursive routing algorithm
+- An `AgentTeam` abstract data type with a documented abstraction function
+  and representation invariant
+- MDL, a small policy language with an ANTLR grammar, an AST and syntax
+  error recovery
+- An execution engine that applies MDL rules to a case
+- Concurrent case workers that share a lock-protected decision log
+- A simulated live stream of cases
+- A real LLM client for any OpenAI-compatible API
 
-<p align="center">
-   <img width="800" alt="image" src="imgs/animation.gif">
-   <img width="800" alt="image" src="imgs/case_study.png">
-</p>
+The original MDAgents code (`main.py`, `utils.py`) is still in the
+repository. The original README is in `docs/original_README.md`.
 
-<br>
-<br>
+## Setup
 
-## Quick Start
+Requires Python 3.10 or newer.
 
-Create a new virtual environment, e.g. with conda
-
-```bash
-~$ conda create -n mdagents python>=3.9
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 ```
 
-Install the required packages:
-```bash
-~$ pip install -r requirements.txt
+## Run the tests
+
+```powershell
+python -m pytest -q
 ```
 
-Activate the environment:
-```bash
-~$ conda activate mdagents
+The tests run offline. They use a fake LLM client and a local fake server,
+so no API key is needed.
+
+## Run the demo
+
+```powershell
+python demo.py
 ```
 
-Set up API keys:
-```bash
-~$ export openai_api_key="your_openai_api_key_here"
-~$ export genai_api_key="your_genai_api_key_here"
+This streams 40 cases through the MDL rules, first with 1 worker and then
+with 4. Both runs log the same decisions with zero failures, and 4 workers
+are about 3.7 times faster. The demo uses a stub model that sleeps on each
+call, so no key is needed.
+
+### Demo with a real model
+
+The real client calls any OpenAI-compatible API. The defaults point to Groq.
+Set your key in the terminal. Do not put it in a file in the project.
+
+```powershell
+$env:LLM_API_KEY = "your_key_here"
+python demo.py --real
 ```
 
-Replace your_openai_api_key_here and your_genai_api_key_here with your actual API keys.
-Prepare the data:
+Optional settings: `LLM_BASE_URL` (default `https://api.groq.com/openai/v1`)
+and `LLM_MODEL` (default `openai/gpt-oss-20b`).
 
-```bash
-~$ mkdir -p ./data
-```
+## Project layout
 
-Place your JSON data files in the ./data directory. Ensure that the files are named according to the dataset they represent, e.g., medqa.json, pubmedqa.json, etc.
+| Path | Contents |
+|---|---|
+| `src/mdcep/models.py`, `team.py` | Immutable records, recursive team routing |
+| `src/mdcep/agent_team.py` | `AgentTeam` abstract data type |
+| `src/mdcep/llm.py`, `openai_client.py` | `LLMClient`, the fake client, the real client |
+| `src/mdcep/dsl.py`, `engine.py` | MDL parser and AST, rule execution engine |
+| `src/mdcep/workers.py`, `stream.py` | Concurrent workers, thread-safe `DecisionLog`, case stream |
+| `grammar/MDL.g4` | ANTLR grammar for MDL |
+| `policies/rules.mdl` | The 12 routing rules |
+| `tests/` | Test suite (213 tests) |
+| `docs/` | UML, bug log, concept mapping, domain, thread safety |
 
-Your directory structure should look like this:
-```
-mdagents/
-├── data/
-│   ├── medqa.json
-│   ├── pubmedqa.json
-│   └── ... (other dataset files)
-├── main.py
-├── utils.py
-├── requirements.txt
-└── README.md
-```
+## Documentation
 
-<br>
-
-## Dataset
-
-<p align="center">
-  <img width="900" src="imgs/datasets.png">
-</p>
-
-<br>
-
-1) MedQA: [https://github.com/jind11/MedQA](https://github.com/jind11/MedQA)
-2) MedMCQA: [https://github.com/medmcqa/medmcqa](https://github.com/medmcqa/medmcqa)
-3) PubMedQA: [https://github.com/pubmedqa/pubmedqa](https://github.com/pubmedqa/pubmedqa)
-4) DDXPlus: [https://github.com/mila-iqia/ddxplus](https://github.com/mila-iqia/ddxplus)
-5) SymCat: [https://github.com/teliov/SymCat-to-synthea](https://github.com/teliov/SymCat-to-synthea)
-6) JAMA & Medbullets: [https://github.com/xiaoman-zhang/PMC-VQA](https://github.com/xiaoman-zhang/PMC-VQA)
-7) PMC-VQA: [https://github.com/xiaoman-zhang/PMC-VQA](https://github.com/xiaoman-zhang/PMC-VQA)
-8) Path-VQA: [https://github.com/UCSD-AI4H/PathVQA](https://github.com/UCSD-AI4H/PathVQA)
-9) MIMIC-CXR: [https://github.com/baeseongsu/mimic-cxr-vqa](https://github.com/baeseongsu/mimic-cxr-vqa)
-10) MedVidQA: [https://github.com/deepaknlp/MedVidQACL](https://github.com/deepaknlp/MedVidQACL)
-
-<br>
-
-## Comparison to Previous Single Agent/Multi-Agent Methods
-
-<p align="center">
-  <img width="900" src="imgs/comparison.png">
-</p>
-
-<br>
-
-## Inference
-
-```bash
-~$ python3 main.py --model {gpt-3.5, gpt-4, gpt-4v, gpt-4o, gemini-pro, gemini-pro-vision} --dataset {medqa, pubmedqa, ddxplus, jama, symcat, medbullets, jama, pmc-vqa, path-vqa, mimic-cxr, medvidqa}
-```
-
-<br>
-
-## Main Results
-
-<p align="center">
-  <img width="800" alt="image" src="imgs/main_table.png">
-  <img width="500" alt="image" src="imgs/radar.png">
-</p>
-<br>
-
-## Ablation 1: Impact of Complexity Selection
-
-<p align="center">
-  <img width="800" alt="image" src="imgs/ablation1.png">
-</p>
-<br>
-
-## Ablation 2: Impact of Number of Agents and Temperatures in Group Setting
-
-<p align="center">
-  <img width="800" alt="image" src="imgs/ablation2.png">
-</p>
-<br>
-
-## Ablation 3: Impact of Moderator’s Review and RAG
-
-<p align="center">
-  <img width="600" alt="image" src="imgs/ablation4.png">
-</p>
-<br>
-
-
-
-## Cite Us
-If you find this repository useful in your research, please cite our works:
-
-```bibtex
-@misc{kim2024mdagentsadaptivecollaborationllms,
-      title={MDAgents: An Adaptive Collaboration of LLMs for Medical Decision-Making}, 
-      author={Yubin Kim and Chanwoo Park and Hyewon Jeong and Yik Siu Chan and Xuhai Xu and Daniel McDuff and Hyeonhoon Lee and Marzyeh Ghassemi and Cynthia Breazeal and Hae Won Park},
-      year={2024},
-      eprint={2404.15155},
-      archivePrefix={arXiv},
-      primaryClass={cs.CL},
-      url={https://arxiv.org/abs/2404.15155}, 
-}
-```
-
-```bibtex
-@misc{kim2024demonstrationadaptivecollaborationlarge,
-      title={A Demonstration of Adaptive Collaboration of Large Language Models for Medical Decision-Making}, 
-      author={Yubin Kim and Chanwoo Park and Hyewon Jeong and Cristina Grau-Vilchez and Yik Siu Chan and Xuhai Xu and Daniel McDuff and Hyeonhoon Lee and Marzyeh Ghassemi and Cynthia Breazeal and Hae Won Park},
-      year={2024},
-      eprint={2411.00248},
-      archivePrefix={arXiv},
-      primaryClass={cs.CL},
-      url={https://arxiv.org/abs/2411.00248}, 
-}
-```
-
-## Contact
-Yubin Kim (ybkim95@mit.edu)
+- `docs/uml.md`: class diagram
+- `docs/bug_log.md`: three bugs reproduced, located and fixed
+- `docs/concept_mapping.md`: course concepts and where each is used
+- `docs/thread_safety.md`: the thread safety argument and race evidence
+- `docs/domain.md`: the domain and the MDL rules
