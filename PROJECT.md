@@ -3,7 +3,7 @@
 Agentic AI CEP, Smart Health and Telemedicine, built on MDAgents.
 Repo: https://github.com/khaliquemahnoor7-ui/MDAgents
 
-Last updated: 19 Dec 2026
+Last updated: 20 Dec 2026
 
 ## Progress
 
@@ -16,7 +16,7 @@ Last updated: 19 Dec 2026
 | 13 Dec | `LLMClient`, `AgentTeam` ADT, MDL grammar, AST with error recovery, execution engine, concurrent workers and thread-safe `DecisionLog` | #10 | Merged, reviewed |
 | 14 Dec | Race condition test, live case stream, demo, thread safety document, concept mapping, `domain.md` in MDL syntax | #12 | Merged, then reverted by mistake, restored from the branch (restore/phase3-work) |
 | 15 Dec | Project log updated | #13 | Merged, reviewed |
-| 16 Dec | OpenAI-compatible LLM client (Groq), tests first, real-model demo | #16 (feature/real-llm) | Merged |
+| 19 Dec | OpenAI-compatible LLM client (Groq), tests first, real-model demo | #16 (feature/real-llm) | Merged |
 
 ## Status
 
